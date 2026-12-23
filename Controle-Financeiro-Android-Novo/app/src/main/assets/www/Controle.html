@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ÍCONES (sprite SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+        <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+        <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.46z"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+        <symbol id="i-hard-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol>
+    </defs>
+</svg>
+
+<div class="app-container">
+
+    <!-- ======================================== -->
+    <!-- SIDEBAR (vira barra inferior no celular) -->
+    <!-- ======================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon"><svg class="ico"><use href="#i-wallet"/></svg></div>
+            <div class="logo-text">
+                <strong>Controle</strong>
+                <span>Financeiro</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+            <div class="nav-group">
+                <span class="nav-group-label">Visão geral</span>
+                <button type="button" class="nav-item active" data-page="dashboard" onclick="navegarPara('dashboard')"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></button>
+            </div>
+            <div class="nav-group">
+                <span class="nav-group-label">Movimentações</span>
+                <button type="button" class="nav-item" data-page="gastos" onclick="navegarPara('gastos')"><svg class="ico"><use href="#i-wallet"/></svg><span>Gastos</span></button>
+                <button type="button" class="nav-item" data-page="renda" onclick="navegarPara('renda')"><svg class="ico"><use href="#i-banknote"/></svg><span>Renda</span></button>
+                <button type="button" class="nav-item" data-page="reembolsos" onclick="navegarPara('reembolsos')"><svg class="ico"><use href="#i-users"/></svg><span>Reembolsos</span></button>
+                <button type="button" class="nav-item" data-page="acompanhamento" onclick="navegarPara('acompanhamento')"><svg class="ico"><use href="#i-trending"/></svg><span>Parcelamentos</span></button>
+            </div>
+            <div class="nav-group">
+                <span class="nav-group-label">Planejamento</span>
+                <button type="button" class="nav-item" data-page="previsao" onclick="navegarPara('previsao')"><svg class="ico"><use href="#i-sparkles"/></svg><span>Previsão</span></button>
+                <button type="button" class="nav-item" data-page="metas" onclick="navegarPara('metas')"><svg class="ico"><use href="#i-target"/></svg><span>Metas</span></button>
+                <button type="button" class="nav-item" data-page="categorias" onclick="navegarPara('categorias')"><svg class="ico"><use href="#i-tag"/></svg><span>Categorias</span></button>
+            </div>
+            <div class="nav-group nav-group-system">
+                <span class="nav-group-label">Sistema</span>
+                <button type="button" class="nav-item" data-page="config" onclick="navegarPara('config')"><svg class="ico"><use href="#i-sliders"/></svg><span>Configurações</span></button>
+            </div>
+        </nav>
+
+        <div class="sidebar-mes">
+            <div class="mes-titulo"><svg class="ico"><use href="#i-calendar"/></svg> Período</div>
+            <div class="mes-controle">
+                <button type="button" class="mes-btn" onclick="mudarMes(-1)" aria-label="Mês anterior"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+                <button type="button" class="mes-atual" id="mesAtualSidebar" onclick="abrirSeletorMes()" title="Escolher mês">Jan 2026</button>
+                <button type="button" class="mes-btn" onclick="mudarMes(1)" aria-label="Próximo mês"><svg class="ico"><use href="#i-chevron-right"/></svg></button>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ======================================== -->
+    <!-- ÁREA PRINCIPAL -->
+    <!-- ======================================== -->
+
+    <main class="main-content">
+
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <h1 id="tituloPagina">Dashboard</h1>
+                <p class="top-bar-subtitle" id="subtituloPagina">Visão geral das suas finanças</p>
+            </div>
+            <div class="top-bar-right">
+                <div class="mes-top">
+                    <button type="button" class="mes-btn" onclick="mudarMes(-1)" aria-label="Mês anterior"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+                    <button type="button" class="mes-atual" id="mesAtualTop" onclick="abrirSeletorMes()">Jan 2026</button>
+                    <button type="button" class="mes-btn" onclick="mudarMes(1)" aria-label="Próximo mês"><svg class="ico"><use href="#i-chevron-right"/></svg></button>
+                </div>
+                <button type="button" class="btn btn-primary btn-pill" onclick="abrirNovoLancamento()" title="Novo lançamento (atalho: N)">
+                    <svg class="ico"><use href="#i-plus"/></svg><span class="rotulo">Novo</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-pill" onclick="gerarPDF()" title="Baixar relatório em PDF">
+                    <svg class="ico"><use href="#i-file"/></svg><span class="rotulo">Relatório</span>
+                </button>
+                <button type="button" class="user-badge" onclick="editarNomeUsuario()" title="Clique para editar seu nome">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-nome" id="userName">Usuário</span>
+                </button>
+                <button type="button" class="theme-btn" id="botaoTema" onclick="alternarTema()" aria-label="Alternar tema"></button>
+            </div>
+        </header>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: DASHBOARD -->
+        <!-- ======================================== -->
+
+        <section class="page active" id="page-dashboard">
+
+            <div id="lembreteBackup"></div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-hero" id="kpiHero">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Sobra do mês</span>
+                        <span id="kpiSituacao"></span>
+                    </div>
+                    <div class="kpi-hero-corpo">
+                        <div>
+                            <div class="kpi-value" id="kpiSobra">R$ 0,00</div>
+                            <div class="kpi-footer" id="kpiSobraInfo">—</div>
+                        </div>
+                        <div class="kpi-spark" id="kpiSobraSpark" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-blue">
+                    <div class="kpi-header"><span class="kpi-label">Renda</span><span class="kpi-ico"><svg class="ico"><use href="#i-arrow-up"/></svg></span></div>
+                    <div class="kpi-value" id="kpiRenda">R$ 0,00</div>
+                    <div class="kpi-footer" id="kpiRendaInfo">—</div>
+                </div>
+                <div class="kpi-card kpi-red">
+                    <div class="kpi-header"><span class="kpi-label">Gastos</span><span class="kpi-ico"><svg class="ico"><use href="#i-arrow-down"/></svg></span></div>
+                    <div class="kpi-value" id="kpiGastos">R$ 0,00</div>
+                    <div class="kpi-footer" id="kpiGastosInfo">—</div>
+                </div>
+                <div class="kpi-card kpi-wide kpi-amber">
+                    <div class="kpi-header"><span class="kpi-label">A pagar no mês</span><span class="kpi-ico"><svg class="ico"><use href="#i-clock"/></svg></span></div>
+                    <div class="kpi-value kpi-value-sm" id="kpiAPagar">R$ 0,00</div>
+                    <div class="kpi-footer" id="kpiAPagarInfo">—</div>
+                </div>
+                <div class="kpi-card kpi-wide kpi-purple">
+                    <div class="kpi-header"><span class="kpi-label">Reembolsos a receber</span><span class="kpi-ico"><svg class="ico"><use href="#i-users"/></svg></span></div>
+                    <div class="kpi-value kpi-value-sm" id="kpiReembolso">R$ 0,00</div>
+                    <div class="kpi-footer" id="kpiReembolsoInfo">—</div>
+                </div>
+            </div>
+
+            <div class="grid-2-1">
+                <div class="card-grafico">
+                    <div class="grafico-header">
+                        <h3>Evolução do saldo</h3>
+                        <span class="grafico-sub" id="subtituloLinha">—</span>
+                    </div>
+                    <div class="grafico-container">
+                        <canvas id="graficoLinha" role="img" aria-label="Gráfico de evolução do saldo mensal"></canvas>
+                        <div class="grafico-vazio" id="vazioLinha" hidden></div>
+                    </div>
+                </div>
+
+                <div class="card-comparacao">
+                    <div class="grafico-header">
+                        <h3>Comparação</h3>
+                        <span class="grafico-sub" id="comparacaoSub">vs mês anterior</span>
+                    </div>
+                    <div class="comparacao-conteudo">
+                        <div class="comparacao-item">
+                            <div class="comparacao-label">Gastos</div>
+                            <div class="comparacao-valor" id="comparacaoGastos">R$ 0,00</div>
+                            <div class="comparacao-diferenca" id="comparacaoGastosDiff">—</div>
+                        </div>
+                        <div class="comparacao-item">
+                            <div class="comparacao-label">Sobra</div>
+                            <div class="comparacao-valor" id="comparacaoSobra">R$ 0,00</div>
+                            <div class="comparacao-diferenca" id="comparacaoSobraDiff">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card-grafico">
+                    <div class="grafico-header">
+                        <h3>Receitas vs despesas</h3>
+                        <span class="grafico-sub" id="barrasSub">Últimos meses</span>
+                    </div>
+                    <div class="grafico-container">
+                        <canvas id="graficoBarras" role="img" aria-label="Gráfico de receitas e despesas por mês"></canvas>
+                        <div class="grafico-vazio" id="vazioBarras" hidden></div>
+                    </div>
+                </div>
+
+                <div class="card-grafico">
+                    <div class="grafico-header">
+                        <h3>Gastos por categoria</h3>
+                        <span class="grafico-sub" id="donutSub">—</span>
+                    </div>
+                    <div class="grafico-container">
+                        <canvas id="graficoDonut" role="img" aria-label="Gráfico de gastos por categoria"></canvas>
+                        <div class="grafico-vazio" id="vazioDonut" hidden></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card-lista">
+                    <div class="grafico-header">
+                        <h3>Próximos vencimentos</h3>
+                        <span class="grafico-sub" id="vencimentosSub">—</span>
+                    </div>
+                    <div id="listaVencimentos"></div>
+                </div>
+
+                <div class="card-lista">
+                    <div class="grafico-header">
+                        <h3>Orçamento por categoria</h3>
+                        <span class="grafico-sub" id="orcamentoSub">—</span>
+                    </div>
+                    <div id="listaOrcamentoDash"></div>
+                </div>
+            </div>
+
+            <div class="card-lista">
+                <div class="grafico-header">
+                    <h3>Maiores gastos do mês</h3>
+                    <span class="grafico-sub" id="listaGastosSub">—</span>
+                </div>
+                <div id="dashboardListaGastos"></div>
+                <div id="botaoVerTodos" hidden>
+                    <button type="button" class="btn-ver-todos" onclick="navegarPara('gastos')">Ver todos os gastos <svg class="ico"><use href="#i-chevron-right"/></svg></button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: GASTOS -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-gastos">
+
+            <div class="card-lista">
+                <div class="grafico-header">
+                    <div>
+                        <h3>Gastos do mês</h3>
+                        <span class="grafico-sub" id="totalGastosHeader">—</span>
+                    </div>
+                    <div class="acoes-header">
+                        <button type="button" class="btn btn-primary" onclick="abrirNovoLancamento()"><svg class="ico"><use href="#i-plus"/></svg> Novo lançamento</button>
+                        <button type="button" class="btn btn-ghost" onclick="categorizarTodos()" title="Categorizar gastos automaticamente"><svg class="ico"><use href="#i-sparkles"/></svg> Auto categorizar</button>
+                        <button type="button" class="btn btn-ghost" onclick="exportarCSV('mes')" title="Exportar este mês em CSV"><svg class="ico"><use href="#i-download"/></svg> CSV</button>
+                        <button type="button" class="btn btn-ghost" onclick="document.getElementById('arquivoCSV').click()" title="Importar extrato em CSV"><svg class="ico"><use href="#i-upload"/></svg> Importar</button>
+                    </div>
+                </div>
+
+                <div class="filtros">
+                    <label class="campo campo-busca">
+                        <span class="sr-only">Buscar gastos</span>
+                        <svg class="ico"><use href="#i-search"/></svg>
+                        <input type="search" id="buscarGastos" placeholder="Buscar por nome, categoria ou tipo…" oninput="aplicarFiltros()">
+                    </label>
+                    <label class="campo"><span class="sr-only">Categoria</span>
+                        <select id="filtroCategoria" onchange="aplicarFiltros()"></select></label>
+                    <label class="campo"><span class="sr-only">Tipo</span>
+                        <select id="filtroTipo" onchange="aplicarFiltros()">
+                            <option value="">Todos os tipos</option>
+                            <option value="Fixo">Fixo</option>
+                            <option value="Variável">Variável</option>
+                            <option value="Cartão">Cartão</option>
+                            <option value="Dívida">Dívida</option>
+                            <option value="Financiamento">Financiamento</option>
+                        </select></label>
+                    <label class="campo"><span class="sr-only">Situação</span>
+                        <select id="filtroStatus" onchange="aplicarFiltros()">
+                            <option value="">Todas as situações</option>
+                            <option value="pendente">Pendentes</option>
+                            <option value="vencido">Vencidos</option>
+                            <option value="pago">Pagos</option>
+                        </select></label>
+                    <label class="campo"><span class="sr-only">Ordenar por</span>
+                        <select id="ordenarGastos" onchange="aplicarFiltros()">
+                            <option value="valor-desc">Maior valor</option>
+                            <option value="valor-asc">Menor valor</option>
+                            <option value="nome">Nome (A–Z)</option>
+                            <option value="venc">Vencimento</option>
+                            <option value="categoria">Categoria</option>
+                        </select></label>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="limparFiltros()">Limpar</button>
+                </div>
+
+                <div class="contador-lista" id="contadorGastos">—</div>
+                <div id="listaGastos"></div>
+                <input type="file" id="arquivoCSV" accept=".csv,text/csv" hidden onchange="importarCSV(event)">
+            </div>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: ACOMPANHAMENTO -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-acompanhamento">
+
+            <div class="card-resumo-geral">
+                <h3>Resumo geral</h3>
+                <div class="resumo-grid">
+                    <div class="resumo-item"><span>Parcelamentos ativos</span><strong id="resumoTotalParcelamentos">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Financiamentos ativos</span><strong id="resumoTotalFinanciamentos">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Total já pago</span><strong class="verde" id="resumoTotalPago">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Total a pagar</span><strong class="vermelho" id="resumoTotalFalta">R$ 0,00</strong></div>
+                </div>
+            </div>
+
+            <div class="card-lista">
+                <div class="grafico-header"><h3>Parcelamentos ativos</h3><span class="grafico-sub" id="totalParcelamentosHeader">—</span></div>
+                <div id="listaParcelamentos"></div>
+            </div>
+
+            <div class="card-lista">
+                <div class="grafico-header"><h3>Financiamentos ativos</h3><span class="grafico-sub" id="totalFinanciamentosHeader">—</span></div>
+                <div id="listaFinanciamentos"></div>
+            </div>
+
+            <div class="card-lista">
+                <button type="button" class="btn-ver-todos" onclick="toggleFinalizados()"><span id="textoToggleFinalizados">Ver itens finalizados</span></button>
+                <div id="listaFinalizados" hidden></div>
+            </div>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: REEMBOLSOS -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-reembolsos">
+
+            <div class="card-resumo-geral">
+                <h3>Resumo</h3>
+                <div class="resumo-grid">
+                    <div class="resumo-item"><span>A receber</span><strong class="amarelo" id="resumoReembolsoPendente">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Já recebido</span><strong class="verde" id="resumoReembolsoRecebido">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Total geral</span><strong id="resumoReembolsoTotal">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Pessoas</span><strong id="resumoReembolsoPessoas">0</strong></div>
+                </div>
+            </div>
+
+            <form class="card-form" onsubmit="event.preventDefault(); adicionarReembolso()">
+                <h3>Adicionar reembolso</h3>
+                <p class="descricao">Empréstimos do cartão para amigos e família.</p>
+                <div class="form-grid">
+                    <label class="campo"><span>Pessoa</span><input type="text" id="reembolsoNome" placeholder="Nome da pessoa" autocomplete="off"></label>
+                    <label class="campo"><span>Descrição (opcional)</span><input type="text" id="reembolsoDescricao" placeholder="Ex: compra no mercado" autocomplete="off"></label>
+                    <label class="campo"><span>Valor</span><input type="number" id="reembolsoValor" placeholder="0,00" step="0.01" min="0" inputmode="decimal"></label>
+                    <label class="campo"><span>Data do empréstimo</span><input type="date" id="reembolsoData"></label>
+                    <label class="campo"><span>Previsão de pagamento</span><input type="date" id="reembolsoPrevisao"></label>
+                    <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-plus"/></svg> Adicionar</button>
+                </div>
+            </form>
+
+            <div class="card-lista">
+                <div class="grafico-header"><h3>Reembolsos</h3><span class="grafico-sub" id="totalReembolsosHeader">—</span></div>
+                <div id="listaReembolsos"></div>
+            </div>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: CATEGORIAS -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-categorias">
+
+            <form class="card-form" onsubmit="event.preventDefault(); adicionarCategoria()">
+                <h3>Adicionar categoria</h3>
+                <div class="form-grid">
+                    <label class="campo"><span>Nome</span><input type="text" id="novaCategoria" placeholder="Nome da categoria" autocomplete="off"></label>
+                    <label class="campo campo-curto"><span>Emoji</span><input type="text" id="iconeCategoria" placeholder="🍕"></label>
+                    <label class="campo"><span>Orçamento mensal (opcional)</span><input type="number" id="limiteCategoria" placeholder="Ex: 800" step="0.01" min="0" inputmode="decimal"></label>
+                    <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-plus"/></svg> Adicionar</button>
+                </div>
+            </form>
+
+            <div class="card-lista">
+                <div class="grafico-header">
+                    <h3>Minhas categorias</h3>
+                    <span class="grafico-sub">Defina um orçamento mensal para receber avisos ao chegar em 80%</span>
+                </div>
+                <div id="listaCategorias" class="lista-categorias"></div>
+            </div>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: RENDA -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-renda">
+
+            <form class="card-form" onsubmit="event.preventDefault(); salvarRendaFixa()">
+                <h3>Renda fixa (salário)</h3>
+                <p class="descricao">Cadastre sua renda com o mês em que ela passa a valer. Quando aumentar, adicione uma nova entrada.</p>
+                <div class="form-grid">
+                    <label class="campo"><span>Valor</span><input type="number" id="inputRendaFixaValor" placeholder="Ex: 2500" step="0.01" min="0" inputmode="decimal"></label>
+                    <label class="campo"><span>Vale a partir de</span><input type="month" id="inputRendaFixaMes"></label>
+                    <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-plus"/></svg> Adicionar renda</button>
+                </div>
+                <div class="divisor"></div>
+                <h4 class="subtitulo">Histórico de renda fixa</h4>
+                <div id="listaRendaFixa"></div>
+            </form>
+
+            <form class="card-form" onsubmit="event.preventDefault(); salvarRendaExtra()">
+                <h3>Renda extra</h3>
+                <p class="descricao">Valores pontuais de um mês específico (freelance, bico, venda, etc).</p>
+                <div class="form-grid">
+                    <label class="campo"><span>Descrição</span><input type="text" id="inputRendaExtraDescricao" placeholder="Ex: Freelance" autocomplete="off"></label>
+                    <label class="campo"><span>Valor</span><input type="number" id="inputRendaExtraValor" placeholder="0,00" step="0.01" min="0" inputmode="decimal"></label>
+                    <label class="campo"><span>Mês</span><input type="month" id="inputRendaExtraMes"></label>
+                    <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-plus"/></svg> Adicionar extra</button>
+                </div>
+                <div class="divisor"></div>
+                <h4 class="subtitulo">Histórico de renda extra</h4>
+                <div id="listaRendaExtra"></div>
+            </form>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: PREVISÃO -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-previsao">
+            <div id="alertaFinanceiro" class="alerta-financeiro"></div>
+            <div id="previsao" class="previsao-grid"></div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: METAS -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-metas">
+
+            <form class="card-form" onsubmit="event.preventDefault(); salvarMargemSeguranca()">
+                <h3>Margem de segurança</h3>
+                <p class="descricao">Defina quanto você gostaria de ter sobrando todos os meses.</p>
+                <div class="form-grid">
+                    <label class="campo"><span>Valor mensal</span><input type="number" id="margemSeguranca" placeholder="Ex: 500" step="0.01" min="0" inputmode="decimal"></label>
+                    <button type="submit" class="btn btn-primary">Salvar margem</button>
+                </div>
+                <div id="statusMargem" class="status-margem"></div>
+            </form>
+
+            <form class="card-form" onsubmit="event.preventDefault(); salvarMeta()">
+                <h3>Meta de economia</h3>
+                <p class="descricao">Defina um valor que você quer economizar em 12 meses.</p>
+                <div class="form-grid">
+                    <label class="campo"><span>Valor da meta</span><input type="number" id="inputMeta" placeholder="Ex: 10000" step="0.01" min="0" inputmode="decimal"></label>
+                    <button type="submit" class="btn btn-primary">Definir meta</button>
+                </div>
+                <div id="statusMeta" class="status-margem"></div>
+                <div id="progressoMeta" hidden>
+                    <p><strong>Progresso:</strong> <span id="textoProgressoMeta">0%</span></p>
+                    <div class="barra-progresso"><div id="barraProgressoMeta"></div></div>
+                    <p id="mensagemMeta" class="mensagem-meta"></p>
+                </div>
+            </form>
+
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PÁGINA: CONFIGURAÇÕES -->
+        <!-- ======================================== -->
+
+        <section class="page" id="page-config">
+
+            <div class="card-form card-data-notice">
+                <h3>Seus dados e privacidade</h3>
+                <p class="descricao">Este programa guarda seus dados somente neste navegador e dispositivo. Ele não possui conta, sincronização em nuvem ou envio dos seus lançamentos. O armazenamento local do navegador não é criptografado pelo programa e não tem senha própria.</p>
+                <div class="info-box"><strong>Para proteger seus registros:</strong> baixe um backup regularmente e guarde o arquivo em um local seguro. Limpar os dados do navegador ou trocar de dispositivo pode apagar ou não mostrar seus lançamentos.</div>
+                <p class="descricao data-scope">Gráficos, relatórios PDF e a fonte usam arquivos carregados de serviços externos e podem depender de internet. Esses recursos carregam componentes da interface; os lançamentos ficam no armazenamento local descrito acima.</p>
+            </div>
+
+            <div class="card-form">
+                <h3>Backup e restauração</h3>
+                <p class="descricao">Baixe um arquivo com todos os seus dados ou restaure de um backup anterior. Seus dados ficam apenas neste navegador, por isso o backup é importante.</p>
+                <div class="acoes-header">
+                    <button type="button" class="btn btn-success" onclick="fazerBackup()"><svg class="ico"><use href="#i-download"/></svg> Baixar backup</button>
+                    <button type="button" class="btn btn-violet" onclick="abrirRestore()"><svg class="ico"><use href="#i-upload"/></svg> Restaurar backup</button>
+                    <input type="file" id="arquivoBackup" accept=".json" hidden onchange="restaurarBackup(event)">
+                </div>
+                <div id="infoBackup" class="info-box"></div>
+            </div>
+
+            <div class="card-form">
+                <h3>Planilhas (CSV)</h3>
+                <p class="descricao">Exporte seus gastos para abrir no Excel ou importe o extrato do banco. Na importação, as saídas viram gastos e a categoria é sugerida automaticamente.</p>
+                <div class="acoes-header">
+                    <button type="button" class="btn btn-ghost" onclick="exportarCSV('todos')"><svg class="ico"><use href="#i-download"/></svg> Exportar todos os gastos</button>
+                    <button type="button" class="btn btn-ghost" onclick="document.getElementById('arquivoCSV').click()"><svg class="ico"><use href="#i-upload"/></svg> Importar CSV</button>
+                </div>
+                <div class="info-box">Colunas reconhecidas: <strong>data</strong> (ou mês), <strong>descrição</strong> (ou nome), <strong>valor</strong>, e opcionalmente <strong>tipo</strong> e <strong>categoria</strong>.</div>
+            </div>
+
+            <div class="card-form">
+                <h3>Atalhos de teclado</h3>
+                <div class="atalhos">
+                    <span><kbd>N</kbd> Novo lançamento</span>
+                    <span><kbd>/</kbd> Buscar gastos</span>
+                    <span><kbd>Esc</kbd> Fechar janela</span>
+                </div>
+            </div>
+
+            <div class="card-form card-danger">
+                <h3>Gerenciar dados</h3>
+                <p class="descricao">Cuidado! Isso vai apagar TODOS os seus dados deste navegador.</p>
+                <button type="button" onclick="limparTudo()" class="btn btn-danger"><svg class="ico"><use href="#i-trash"/></svg> Limpar todos os dados</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/renda.js"></script>
+<script src="js/gastos.js"></script>
+<script src="js/acompanhamento.js"></script>
+<script src="js/planejamento.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

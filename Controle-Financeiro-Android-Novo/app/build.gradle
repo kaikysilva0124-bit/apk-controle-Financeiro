@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'br.com.vamo.controlefinanceiro'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'br.com.vamo.controlefinanceiro.novo'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
+
